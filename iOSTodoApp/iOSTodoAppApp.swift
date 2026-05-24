@@ -11,7 +11,9 @@ import SwiftUI
 struct iOSTodoAppApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            NavigationView {
+                NoListView()
+            }
         }
     }
 }
