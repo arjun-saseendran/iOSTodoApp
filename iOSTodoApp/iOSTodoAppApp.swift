@@ -9,11 +9,13 @@ import SwiftUI
 
 @main
 struct iOSTodoAppApp: App {
+    @StateObject var listViewModel: ListViewModel = ListViewModel()
     var body: some Scene {
         WindowGroup {
             NavigationView {
                 NoListView()
             }
+            .environmentObject(listViewModel)
         }
     }
 }
