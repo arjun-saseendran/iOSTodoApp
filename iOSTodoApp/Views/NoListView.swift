@@ -18,7 +18,7 @@ struct NoListView: View {
                     .fontWeight(.bold)
                 Text("Be more productive and add some todos to finish them on time!")
                     .padding(.bottom, 20)
-                NavigationLink(destination: AddNewView(), label: {
+                NavigationLink(destination: AddTodoView(), label: {
                     Text("Add Something 😁")
                         .foregroundColor(.black)
                         .font(.headline)
