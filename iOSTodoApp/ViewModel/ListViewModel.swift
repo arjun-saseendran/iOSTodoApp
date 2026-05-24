@@ -7,6 +7,7 @@
 
 import Foundation
 import Combine
+import SwiftUI
 
 class ListViewModel: ObservableObject {
     @Published var items: [ItemModel] = [] {
@@ -32,5 +33,24 @@ class ListViewModel: ObservableObject {
         
         guard let savedItems = try? JSONDecoder().decode([ItemModel].self, from: data) else { return }
         self.items = savedItems
+    }
+    
+    func addItem(title: String){
+        let newItem = ItemModel(title: title, isCompleted: false)
+        items.append(newItem)
+    }
+    
+    func updateItem(item: ItemModel){
+        if let index = items.firstIndex(where: {$0.id == item.id}){
+            items[index] = item.updateCompleted()
+        }
+    }
+    
+    func deleteItem(indexSet: IndexSet){
+        items.remove(atOffsets: indexSet)
+    }
+    
+    func moveItems(from: IndexSet, to: Int){
+        items.move(fromOffsets: from, toOffset: to)
     }
 }
